@@ -30,6 +30,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); }
 body {
   font: 400 15px/1.45 var(--font);
@@ -155,9 +156,14 @@ button { cursor: pointer; }
   .transport { flex: 1; }
   .tools { padding: 0 var(--s2); }
 }
-@media (max-height: 480px) {
-  .tabstrip { height: 96px; }
-  .tool { height: 46px; min-width: 56px; }
+@media (max-height: 500px) {
+  .topbar { height: calc(44px + var(--safe-top)); }
+  .tabstrip { height: 86px; }
+  .dock { display: flex; align-items: center; }
+  .transport { flex: 1; height: 52px; }
+  .playbtn { width: 42px; height: 42px; }
+  .tools { padding: 0 var(--s2); max-width: 55%; }
+  .tool { height: 46px; min-width: 46px; }
   .tool .lbl { display: none; }
 }
 

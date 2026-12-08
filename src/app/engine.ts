@@ -48,6 +48,10 @@ export class Engine {
           mainGlyphColor: '#ece8e1',
           secondaryGlyphColor: '#a39d94',
           scoreInfoColor: '#a39d94',
+          tablatureFont: '600 13px Barlow, sans-serif',
+          effectFont: '500 12px Barlow, sans-serif',
+          markerFont: '600 13px Barlow, sans-serif',
+          barNumberFont: '500 11px Barlow, sans-serif',
         },
       },
       player: {

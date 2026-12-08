@@ -189,7 +189,8 @@ export class Guitar {
     // Tuners: posts on the face, buttons off the edge.
     const postGeo = this.track(new THREE.CylinderGeometry(0.32, 0.36, 1.3, 16))
     const bushGeo = this.track(new THREE.CylinderGeometry(0.55, 0.55, 0.25, 20))
-    const keyGeo = this.track(new THREE.BoxGeometry(1.5, 0.5, 1.1))
+    const keyGeo = this.track(new THREE.BoxGeometry(1.1, 0.4, 0.8))
+    const shaftGeo = this.track(new THREE.CylinderGeometry(0.14, 0.14, 1.0, 8))
     const low = Math.ceil(n / 2)
     const posts: THREE.Vector3[] = []
     for (let s = 0; s < n; s++) {
@@ -204,9 +205,12 @@ export class Guitar {
       const post = new THREE.Mesh(postGeo, this.hwMat)
       post.rotation.x = Math.PI / 2
       post.position.set(x, y, 0.75)
+      const out = bottom ? -1 : 1
       const key = new THREE.Mesh(keyGeo, this.hwMat)
-      key.position.set(x, edge + (bottom ? -1.3 : 1.3), -0.65)
-      head.add(bush, post, key)
+      key.position.set(x, y + out * 2.2 * hw, -0.65)
+      const shaft = new THREE.Mesh(shaftGeo, this.hwMat)
+      shaft.position.set(x, y + out * 1.4 * hw, -0.65)
+      head.add(bush, post, key, shaft)
       posts.push(new THREE.Vector3(x, y, 1.0))
     }
 

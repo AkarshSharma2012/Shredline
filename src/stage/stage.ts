@@ -291,7 +291,7 @@ export class Stage {
     const target = g.localToWorld(new THREE.Vector3(v.x, 0, 0.3))
     const vfov = (this.camera.fov * Math.PI) / 180
     const hfov = 2 * Math.atan(Math.tan(vfov / 2) * this.camera.aspect)
-    const across = this.guitar.boardWidth(v.x) * 2.6
+    const across = this.guitar.boardWidth(v.x) * (this.portrait ? 1.8 : 2.6)
     const dAlong = v.span / 2 / Math.tan((this.portrait ? vfov : hfov) / 2)
     const dAcross = across / 2 / Math.tan((this.portrait ? hfov : vfov) / 2)
     const d = Math.max(dAlong, dAcross)
