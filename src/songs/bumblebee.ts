@@ -1,6 +1,6 @@
 // Flight of the Bumblebee (Nikolai Rimsky-Korsakov, 1900). Arrangement for Shredline.
 // Chromatic sixteenths in one hand position: a speed workout, so start slow.
-import { bars, chord, drums, repeat, run, times } from './helpers'
+import { bars, chord, drums, run, times } from './helpers'
 
 const dive1 = run('E5 D#5 D5 C#5 D5 C#5 C5 B4 C5 B4 A#4 A4 G#4 G4 F#4 F4', 8, 16)
 const dive2 = run('E4 D#4 D4 C#4 D4 C#4 C4 B3 C4 B3 A#3 A3 G#3 G3 F#3 F3', 3, 16)

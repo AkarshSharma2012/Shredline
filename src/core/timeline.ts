@@ -31,6 +31,7 @@ export interface BeatEv {
   dur: number
   bar: number // playback bar index
   notes: NoteEv[]
+  ref: at.model.Beat // the score beat, for the tab cursor and "hear it"
 }
 
 export interface BarEv {
@@ -139,7 +140,7 @@ export function buildTimeline(score: at.model.Score, trackIndex: number): Timeli
       for (const beat of voice.beats) {
         if (beat.isRest || beat.isEmpty || !beat.notes.length) continue
         const tick = beat.absolutePlaybackStart + offset
-        const be: BeatEv = { index: beats.length, tick, dur: beat.playbackDuration, bar: barIndex, notes: [] }
+        const be: BeatEv = { index: beats.length, tick, dur: beat.playbackDuration, bar: barIndex, notes: [], ref: beat }
         for (const n of beat.notes) {
           if (!percussion && (n.fret < 0 || n.string < 1)) continue
           const bendPeak = n.hasBend ? Math.max(...n.bendPoints!.map((p) => p.value)) / 2 : 0
