@@ -184,6 +184,10 @@ export class Effects {
     pos.needsUpdate = true
   }
 
+  hideBolt() {
+    this.bolt.material.opacity = 0
+  }
+
   setPixelScale(px: number) {
     for (const p of [this.sparks, this.embers, this.snow]) (p.material as THREE.ShaderMaterial).uniforms.scale.value = px
   }

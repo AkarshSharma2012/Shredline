@@ -276,7 +276,8 @@ export class Stage {
     return { x: Math.min(Math.max(x, 6), g.bodyCenter), span: Math.min(span, 60) }
   }
 
-  render(tick: number) {
+  /** @param still true while paused: lightning only flashes while the music moves. */
+  render(tick: number, still = false) {
     if (!this.guitar) {
       this.renderer.render(this.scene, this.camera)
       return
@@ -330,11 +331,12 @@ export class Stage {
     }
     energy = Math.min(1, energy / 14)
     this.effects.update(songMs, this.look.effects, hits, this.crashes, energy, target, v.span * 0.6)
-    const f = this.effects.flash
-    this.flashLight.intensity = f * 60000
+    const f = still ? 0 : this.effects.flash
+    if (still) this.effects.hideBolt()
+    this.flashLight.intensity = f * 18000
     this.flashLight.position.set(target.x, target.y + 60, 40)
     this.backdrop.material.emissive.set(this.look.stage === 'photo' && this.photo ? '#ffffff' : '#000000')
-    if (f > 0 && !(this.look.stage === 'photo' && this.photo)) this.backdrop.material.emissive.setRGB(f * 0.5, f * 0.52, f * 0.6)
+    if (f > 0 && !(this.look.stage === 'photo' && this.photo)) this.backdrop.material.emissive.setRGB(f * 0.3, f * 0.31, f * 0.36)
     this.pool.material.opacity = 0.1 + energy * 0.1
     this.beams.children.forEach((b, i) => {
       b.rotation.z = Math.sin(songMs / 2600 + b.userData.phase) * 0.35 + (i - 1.5) * 0.12

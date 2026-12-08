@@ -87,6 +87,8 @@ export class Player {
     const toolRow = h(
       'div',
       { class: 'tools', role: 'toolbar', 'aria-label': 'Practice tools' },
+      tool('learn', 'learn', 'Learn', () => this.startMode('learn')),
+      tool('playmode', 'target', 'Play', () => this.startMode('play')),
       tool('speed', 'speed', '100%', () => tools.speedSheet(this)),
       tool('loop', 'loop', 'Loop', () => tools.loopSheet(this)),
       tool('mix', 'music', 'Band', () => tools.mixSheet(this)),
@@ -94,10 +96,6 @@ export class Player {
       tool('labels', 'tag', 'Frets', () => tools.labelSheet(this)),
       tool('scales', 'grid', 'Scales', () => tools.scaleSheet(this)),
       tool('view', 'view', 'View', () => tools.viewSheet(this)),
-      tool('look', 'pick', 'Look', () => tools.lookSheet(this)),
-      tool('learn', 'learn', 'Learn', () => this.startMode('learn')),
-      tool('playmode', 'target', 'Play', () => this.startMode('play')),
-      tool('export', 'film', 'Video', () => tools.exportSheet(this)),
     )
     this.el = h(
       'div',
@@ -107,6 +105,8 @@ export class Player {
         { class: 'topbar' },
         h('button', { class: 'icon-btn', id: 'back', 'aria-label': 'Back to songs', onclick: () => this.onBack() }, icon('back')),
         h('div', { class: 't' }, h('b', {}, song.title), this.partBtn),
+        h('button', { class: 'icon-btn', id: 'tool-look', 'aria-label': 'Look: finish, stage and effects', onclick: () => tools.lookSheet(this) }, icon('pick')),
+        h('button', { class: 'icon-btn', id: 'tool-export', 'aria-label': 'Make a video', onclick: () => tools.exportSheet(this) }, icon('film')),
         fav,
       ),
       this.stageWrap,
@@ -210,7 +210,7 @@ export class Player {
       this.timeEl.textContent = `${fmtTime(tickToMs(this.tl.tempo, tick))} / ${fmtTime(this.endMs)}`
       this.scrub.setAttribute('aria-valuenow', String(Math.round(p * 100)))
     }
-    this.stage.render(tick)
+    this.stage.render(tick, !this.engine.playing)
     this.mode?.frame?.(tick)
   }
 
