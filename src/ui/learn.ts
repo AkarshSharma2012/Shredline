@@ -9,7 +9,11 @@ import { haptic, isNative, openAppSettings } from '../app/native'
 import type { Player } from './player'
 import type { Mode } from './mode'
 
-const STRING_NAMES = (tuning: number[]) => tuning.map((m) => noteName(m).replace(/\d/, ''))
+/** "low E", "A", ... "high E": a name shared by two strings gets low/high. */
+const STRING_NAMES = (tuning: number[]) => {
+  const names = tuning.map((m) => noteName(m).replace(/\d/, ''))
+  return names.map((n, i) => (names.filter((x) => x === n).length > 1 ? (i === names.indexOf(n) ? 'low ' : 'high ') + n : n))
+}
 
 export class LearnMode implements Mode {
   blocksTransport = true

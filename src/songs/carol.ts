@@ -58,12 +58,12 @@ const drum = bars(
 )
 
 export const carol = String.raw`\title "Carol of the Bells" \artist "Mykola Leontovych (1916), arranged for Shredline"
-\track "Lead" \instrument 30
+\track "Bells" \instrument 27
 \ts 3 4 \tempo 152
-` + lead + String.raw`
-\track "Rhythm" \instrument 27
-\ts 3 4
 ` + rhythm + String.raw`
+\track "Lead" \instrument 30
+\ts 3 4
+` + lead + String.raw`
 \track "Bass" \instrument 34
 \tuning (G2 D2 A1 E1)
 \ts 3 4

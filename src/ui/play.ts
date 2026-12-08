@@ -4,7 +4,7 @@ import { icon } from './icons'
 import { openSheet, toggleRow, toast } from './sheet'
 import { Mic, MicDeniedError } from '../app/mic'
 import { OnsetDetector, TimingJudge, type Judgement, type Target } from '../core/listen'
-import { tickToMs } from '../core/timeline'
+import { tickToMs, barAt } from '../core/timeline'
 import { settings, recordProgress } from '../app/store'
 import { haptic, saveVideo, shareVideo, isNative, openAppSettings } from '../app/native'
 import type { Player } from './player'
@@ -66,7 +66,11 @@ export class PlayMode implements Mode {
   private async begin() {
     const tl = this.p.tl!
     const loop = this.p.loop
-    this.startTick = loop ? tl.bars[loop.startBar].tick : 0
+    // Start where you are (or the loop), never in a long run of rests before the part comes in.
+    const firstNote = tl.beats.length ? tl.beats[0].tick : 0
+    const here = tl.bars[barAt(tl.bars, Math.max(this.p.engine.tick, firstNote))]
+    const lead = here.index > 0 && here.tick >= firstNote ? here : tl.bars[Math.max(0, barAt(tl.bars, firstNote) - 1)]
+    this.startTick = loop ? tl.bars[loop.startBar].tick : lead.tick
     this.endTick = loop ? tl.bars[loop.endBar].tick + tl.bars[loop.endBar].dur : tl.endTick
     if (loop) this.p.engine.setLoop(null)
     try {
@@ -265,7 +269,8 @@ export class PlayMode implements Mode {
     this.running = false
     this.p.engine.pause()
     const clip = await this.stopRecording()
-    const s = this.judge?.summary()
+    const stoppedEarly = this.p.engine.tick < this.endTick - 960
+    const s = this.judge?.summary(stoppedEarly)
     const judge = this.judge
     this.judge = null
     this.stop()
@@ -288,7 +293,7 @@ export class PlayMode implements Mode {
               ] as const
             ).map(([k, v]) => h('div', {}, h('b', { class: 'num' }, String(v)), h('span', {}, k))),
           ),
-          h('p', { class: 'hint' }, `Best streak ${s.bestStreak}. ${Math.abs(off) < 15 ? 'Your timing sits right on the beat.' : `On average you play ${Math.abs(off)} ms ${off > 0 ? 'late' : 'early'}.`}`),
+          h('p', { class: 'hint' }, s.perfect + s.good + s.ok === 0 ? 'No notes heard. Check that the microphone is allowed and near the guitar, or use headphones so the band does not drown it out.' : `Best streak ${s.bestStreak}. ${Math.abs(off) < 15 ? 'Your timing sits right on the beat.' : `On average you play ${Math.abs(off)} ms ${off > 0 ? 'late' : 'early'}.`}`),
         )
       } else body.append(h('p', { class: 'hint' }, 'Take finished.'))
       if (clip) {

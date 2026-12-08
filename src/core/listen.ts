@@ -133,9 +133,10 @@ export class TimingJudge {
     return missed
   }
 
-  summary() {
+  /** @param partial the take was stopped early: count only notes that have come round. */
+  summary(partial = false) {
     const count = (j: Judgement) => this.hits.filter((h) => h.judgement === j).length
-    const total = this.targets.length || 1
+    const total = (partial ? this.hits.length : this.targets.length) || 1
     const points = this.hits.reduce((s, h) => s + POINTS[h.judgement], 0)
     let streak = 0
     let best = 0

@@ -49,11 +49,11 @@ const emberDrums = bars(
   drums('k+c', 1),
 )
 export const emberRun = String.raw`\title "Ember Run" \artist "Shredline original"
-\track "Lead" \instrument 30
+\track "Riff" \instrument 30
 \tempo 150
-` + emberLead + String.raw`
-\track "Rhythm" \instrument 30
 ` + emberRhythm + String.raw`
+\track "Lead" \instrument 30
+` + emberLead + String.raw`
 \track "Bass" \instrument 34
 \tuning (G2 D2 A1 E1)
 ` + emberBass + String.raw`
@@ -98,11 +98,11 @@ const nightDrums = bars(
   drums('k+c', 1),
 )
 export const nightDrive = String.raw`\title "Night Drive" \artist "Shredline original"
-\track "Lead" \instrument 29
+\track "Arpeggios" \instrument 27
 \tempo 92
-` + nightLead + String.raw`
-\track "Rhythm" \instrument 27
 ` + nightRhythm + String.raw`
+\track "Lead" \instrument 29
+` + nightLead + String.raw`
 \track "Bass" \instrument 33
 \tuning (G2 D2 A1 E1)
 ` + nightBass + String.raw`

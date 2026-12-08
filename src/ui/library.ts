@@ -153,13 +153,7 @@ export class Library {
       'li',
       { class: 'empty' },
       h('h2', {}, 'No tabs of your own yet'),
-      h('p', {}, 'Open a Guitar Pro or MIDI file, paste a text tab, or share a tab file or page to Shredline from your browser.'),
-      h(
-        'div',
-        { class: 'row' },
-        h('button', { class: 'btn primary', onclick: () => this.actions.openFile() }, 'Open a file'),
-        h('button', { class: 'btn', onclick: () => this.actions.paste() }, 'Paste a tab'),
-      ),
+      h('p', {}, 'Open a Guitar Pro or MIDI file, paste a text tab, or share a tab file or page to Shredline from your browser. Your tabs stay on this device.'),
     )
   }
 }
