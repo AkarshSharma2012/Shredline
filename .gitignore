@@ -1,0 +1,23 @@
+node_modules/
+dist/
+android/
+*.p12
+*.jks
+*.keystore
+.env
+# local workspace (study notes, reference captures, checks)
+replica/
+investigation/
+inbox/
+checks/
+craft.json
+.autopilot/
+# agent and editor folders
+.claude/
+.codex/
+.jcode/
+.cursor/
+.vscode/
+test-results/
+playwright-report/
+scratch/
