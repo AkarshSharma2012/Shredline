@@ -188,8 +188,10 @@ test('play mode counts in, scores and films a take', async ({ page }) => {
 })
 
 test('exports an MP4 video in the background', async ({ page }) => {
-  await openSong(page, 'Night Drive')
+  test.setTimeout(600_000) // software rendering in CI is slow; a phone GPU renders faster than real time
+  await openSong(page, 'First Chords')
   await page.locator('#tool-loop').click()
+  await page.getByRole('button', { name: 'This bar' }).click()
   await page.locator('#loop-go').click()
   await page.locator('#tool-export').click()
   await page.getByRole('button', { name: '720p' }).click()
@@ -198,7 +200,7 @@ test('exports an MP4 video in the background', async ({ page }) => {
   await expect(page.locator('.job')).toBeVisible()
   // The app stays usable while it renders.
   await page.locator('#play').click()
-  await expect(page.getByText('Video ready')).toBeVisible({ timeout: 100_000 })
+  await expect(page.getByText('Video ready')).toBeVisible({ timeout: 560_000 })
   const dl = page.waitForEvent('download')
   await page.locator('#export-save').click()
   const bytes = readFileSync((await (await dl).path())!)

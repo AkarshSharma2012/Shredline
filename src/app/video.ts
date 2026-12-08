@@ -95,12 +95,15 @@ export async function renderVideo(
         audioDone = true
         break
       }
-      await audio!.add(new AudioSample({ data: chunk.samples, format: 'f32', numberOfChannels: 2, sampleRate: 48000, timestamp: audioSec }))
+      const sample = new AudioSample({ data: chunk.samples, format: 'f32', numberOfChannels: 2, sampleRate: 48000, timestamp: audioSec })
+      await audio!.add(sample)
+      sample.close()
       audioSec += chunk.samples.length / 2 / 48000
     }
   }
 
   const titleUntil = 2600
+  const t0 = performance.now()
   try {
     for (let f = 0; f < frames; f++) {
       if (signal.cancelled) throw new ExportCancelled()
@@ -128,6 +131,7 @@ export async function renderVideo(
     stage.dispose()
   }
   onProgress(1)
+  console.info(`video: ${frames} frames in ${Math.round(performance.now() - t0)} ms`)
   const buf = (output.target as BufferTarget).buffer!
   return { bytes: new Uint8Array(buf), mime: 'video/mp4', ext: 'mp4' }
 }
