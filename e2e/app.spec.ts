@@ -224,3 +224,36 @@ test('back from the player returns to the list', async ({ page }) => {
   await page.goBack()
   await expect(page.locator('.song')).toHaveCount(6)
 })
+
+test('search finds a song, downloads its Guitar Pro tab and plays it', async ({ page }) => {
+  const results = `<div class="tab search-tab"><div class="tab-data">
+    <a href="/en/tabs/test-band" class="tab-band">Test band</a>
+    <a href="/en/tabs/test-band/fixture-riff" class="tab-name">Fixture riff</a></div></div>
+    <div class="tab search-tab"><div class="tab-data">
+    <a href="/en/tabs/test-band" class="tab-band">Test band</a>
+    <a href="/en/tabs/test-band/fixture-riff-2" class="tab-name">Fixture riff 2</a></div></div>`
+  const cors = { 'access-control-allow-origin': '*' }
+  await page.route('https://gprotab.net/en/search**', (r) => r.fulfill({ status: 200, headers: cors, contentType: 'text/html', body: results }))
+  await page.route('https://gprotab.net/en/tabs/**', (r) => r.fulfill({ status: 200, headers: cors, contentType: 'application/octet-stream', body: readFileSync(join(FIX, 'riff.gp')) }))
+  await page.goto('/')
+  await page.getByLabel('Search for a song').fill('fixture riff')
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('2 tabs for "fixture riff"')).toBeVisible()
+  await expect(page.locator('.tabs')).toBeHidden()
+  await page.getByRole('button', { name: /Fixture Riff Test Band · Guitar Pro$/ }).click()
+  await expect(page.locator('.topbar b')).toHaveText('Fixture Riff')
+  await expect(page.locator('.loading')).toBeHidden({ timeout: 45_000 })
+  await page.locator('#back').click()
+  // Picking it again opens the saved copy instead of downloading twice.
+  await page.getByLabel('Search for a song').fill('')
+  await page.getByRole('tab', { name: 'My tabs' }).click()
+  await expect(page.locator('.song')).toHaveCount(1)
+})
+
+test('search explains when nothing is found', async ({ page }) => {
+  await page.route('https://gprotab.net/en/search**', (r) => r.fulfill({ status: 200, headers: { 'access-control-allow-origin': '*' }, contentType: 'text/html', body: '<p>nothing</p>' }))
+  await page.goto('/')
+  await page.getByLabel('Search for a song').fill('zzzz qqqq')
+  await page.keyboard.press('Enter')
+  await expect(page.getByText(/No tabs found/)).toBeVisible()
+})

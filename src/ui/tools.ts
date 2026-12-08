@@ -260,7 +260,7 @@ export function lookSheet(p: Player) {
         ...FINISHES.map((f) => {
           const b = h('button', { class: 'swatch', 'aria-pressed': String(!look.customColor && look.finish === f.id) }, h('i'), f.name)
           const i = b.querySelector('i')!
-          i.style.background = f.texture === 'burst' ? 'radial-gradient(circle at 55% 50%, #d98a2c 15%, #8a2414 55%, #1a0605 95%)' : f.texture === 'tiger' ? 'repeating-linear-gradient(95deg, #c98a3a 0 6px, #e0a95a 6px 9px)' : f.color
+          i.style.background = f.texture === 'acrylic' ? `linear-gradient(135deg, ${f.color}55 0%, ${f.color}22 45%, rgba(255,255,255,0.5) 50%, ${f.color}33 56%, ${f.color}66 100%)` : f.texture === 'burst' ? 'radial-gradient(circle at 55% 50%, #d98a2c 15%, #8a2414 55%, #1a0605 95%)' : f.texture === 'tiger' ? 'repeating-linear-gradient(95deg, #c98a3a 0 6px, #e0a95a 6px 9px)' : f.color
           b.addEventListener('click', () => {
             look.finish = f.id
             look.customColor = null

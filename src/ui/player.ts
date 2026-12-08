@@ -10,6 +10,7 @@ import { toast } from './sheet'
 import * as tools from './tools'
 import type { Mode } from './mode'
 import { loadPhoto } from './photo'
+import { attachOrbit } from './orbit'
 
 export interface SongSource {
   id: string
@@ -133,6 +134,7 @@ export class Player {
     this.engine.on('finished', () => this.mode?.onFinished?.())
     this.playBtn.addEventListener('click', () => this.toggle())
     this.bindScrub()
+    attachOrbit(this.stage, this.canvas, this.stageWrap)
     this.ro = new ResizeObserver(() => this.resize())
     this.ro.observe(this.stageWrap)
     const part = settings.progress[song.id]?.part ?? 0

@@ -95,7 +95,7 @@ export function buildTimeline(score: at.model.Score, trackIndex: number): Timeli
   const staff = track.staves[0]
   const order = playbackOrder(score)
   const tuning = [...staff.tuning].reverse()
-  const percussion = staff.isPercussion
+  const percussion = isDrums(track)
 
   // Tempo map in playback ticks.
   const raw: { tick: number; bpm: number }[] = []
@@ -181,6 +181,11 @@ export function buildTimeline(score: at.model.Score, trackIndex: number): Timeli
   notes.forEach((n, i) => (n.id = i))
   if (!percussion) assignFingers(beats)
   return { beats, notes, bars, tempo, tuning, endTick, percussion }
+}
+
+/** Drum tracks: flagged as percussion, or on MIDI channel 10 (older Guitar Pro files). */
+export function isDrums(track: at.model.Track) {
+  return track.staves[0].isPercussion || track.playbackInfo.primaryChannel === 9
 }
 
 /** Index of the first beat at or after the tick (binary search). */

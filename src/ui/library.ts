@@ -5,6 +5,7 @@ import { BUILTIN } from '../songs'
 import { settings, songs, toggleFavourite, isFavourite, type StoredSong } from '../app/store'
 import { haptic } from '../app/native'
 import { openSheet, toast } from './sheet'
+import { SearchView } from './searchview'
 
 export interface SongRef {
   id: string
@@ -33,6 +34,17 @@ export class Library {
       h('button', { class: 'tab', role: 'tab', 'aria-selected': String(t === this.tab), 'data-tab': t, onclick: () => this.setTab(t) }, { setlist: 'Setlist', mine: 'My tabs', favs: 'Favourites' }[t]),
     )
     this.list = h('ul', { class: 'songs', role: 'list' })
+    const nav = h('nav', { class: 'tabs', role: 'tablist' }, ...tabs)
+    const search = new SearchView(
+      (active) => {
+        nav.hidden = active
+        this.list.hidden = active
+      },
+      (id) => {
+        this.refresh()
+        actions.open(id)
+      },
+    )
     this.el = h(
       'div',
       { class: 'library' },
@@ -42,8 +54,10 @@ export class Library {
         h('div', { class: 'brand', html: MARK + '<span class="wordmark">SHREDLINE</span>' }),
         h('button', { class: 'icon-btn', 'aria-label': 'Settings', id: 'settings-btn', onclick: () => actions.settings() }, icon('gear')),
       ),
-      h('nav', { class: 'tabs', role: 'tablist' }, ...tabs),
+      search.form,
+      nav,
       this.list,
+      search.panel,
       h(
         'footer',
         { class: 'lib-foot' },

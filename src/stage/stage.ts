@@ -41,6 +41,8 @@ export class Stage {
   private lefty = false
   private lowETop = false
   cameraMode: CameraMode = 'follow'
+  /** Free look around the playing spot: yaw/pitch in radians, zoom as a distance factor. */
+  orbit = { yaw: 0, pitch: 0, zoom: 1 }
   private w = 1
   private h = 1
 
@@ -297,7 +299,13 @@ export class Stage {
     const dAcross = across / 2 / Math.tan((this.portrait ? hfov : vfov) / 2)
     const d = Math.max(dAlong, dAcross)
     const off = this.portrait ? new THREE.Vector3(-0.3, -0.2, 0.93) : new THREE.Vector3(0.06, -0.4, 0.91)
-    off.normalize().multiplyScalar(d)
+    off.normalize()
+    if (this.orbit.yaw || this.orbit.pitch) {
+      const up = new THREE.Vector3(0, 1, 0)
+      const right = new THREE.Vector3().crossVectors(up, off).normalize()
+      off.applyAxisAngle(right, -this.orbit.pitch).applyAxisAngle(up, this.orbit.yaw)
+    }
+    off.multiplyScalar(d * this.orbit.zoom)
     this.camera.position.copy(target).add(off)
     this.camera.up.set(0, 1, 0)
     this.camera.lookAt(target)

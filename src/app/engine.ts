@@ -1,6 +1,6 @@
 // Wraps alphaTab: loads scores, renders the scrolling tab, and plays the band through its synth.
 import * as at from '@coderline/alphatab'
-import { bpmAt, buildTimeline, TICKS_PER_QUARTER, type Timeline } from '../core/timeline'
+import { bpmAt, buildTimeline, isDrums, TICKS_PER_QUARTER, type Timeline } from '../core/timeline'
 
 export const TONES = [
   { program: 27, name: 'Clean' },
@@ -86,8 +86,8 @@ export class Engine {
     api.scoreLoaded.on((score) => {
       this.score = score
       this.track = Math.min(this.track, score.tracks.length - 1)
-      if (score.tracks[this.track]?.staves[0].isPercussion) this.track = 0
-      this.drums = score.tracks.filter((t) => t.staves[0].isPercussion).map((t) => buildTimeline(score, t.index))
+      if (score.tracks[this.track] && isDrums(score.tracks[this.track])) this.track = Math.max(0, score.tracks.findIndex((t) => !isDrums(t)))
+      this.drums = score.tracks.filter(isDrums).map((t) => buildTimeline(score, t.index))
       this.rebuild()
     })
     api.midiLoaded.on(() => this.applyMix())
@@ -129,7 +129,7 @@ export class Engine {
     return (this.score?.tracks ?? []).map((t) => ({
       index: t.index,
       name: t.name || `Part ${t.index + 1}`,
-      percussion: t.staves[0].isPercussion,
+      percussion: isDrums(t),
       strings: t.staves[0].tuning.length,
     }))
   }

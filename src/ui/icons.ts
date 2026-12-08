@@ -33,6 +33,7 @@ const P: Record<string, string> = {
   restart: '<path d="M5 12a7 7 0 107-7H8.5"/><path d="M10.5 2.5L8 5l2.5 2.5"/>',
   metronome: '<path d="M9 3.5h6l3.5 17h-13z"/><path d="M12 15l5-8"/>',
   music: '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
   info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/>',
 }
 

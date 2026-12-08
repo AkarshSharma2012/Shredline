@@ -303,7 +303,8 @@ export class Guitar {
 
   setLook(look: Look) {
     const f = finishFor(look)
-    const tex = finishTexture(f.texture === 'solid' ? 'solid' : f.texture, f.color)
+    this.applyAcrylic(f.texture === 'acrylic' ? f : null)
+    const tex = f.texture === 'acrylic' ? null : finishTexture(f.texture, f.color)
     this.bodyMat.map = tex
     this.bodyMat.color.set('#ffffff')
     this.bodyMat.metalness = f.metal
@@ -320,6 +321,31 @@ export class Guitar {
     const hw = HARDWARE.find((h) => h.id === look.hardware) ?? HARDWARE[0]
     this.hwMat.color.set(hw.color)
     this.hwMat.roughness = hw.rough
+  }
+
+  /** Real acrylic: transmissive, IOR 1.49, tinted by depth, glassy surface. */
+  private applyAcrylic(f: { color: string; depth?: number; rough: number } | null) {
+    const m = this.bodyMat
+    if (f) {
+      m.transmission = 1
+      m.thickness = 4.4
+      m.ior = 1.49
+      m.attenuationColor.set(f.color)
+      m.attenuationDistance = f.depth ?? 40
+      m.specularIntensity = 1
+      m.clearcoat = 0.6
+      m.dispersion = 0.25
+      m.envMapIntensity = 1.4
+    } else {
+      m.transmission = 0
+      m.thickness = 0
+      m.ior = 1.5
+      m.attenuationDistance = Infinity
+      m.clearcoat = 1
+      m.dispersion = 0
+      m.envMapIntensity = 1
+    }
+    m.needsUpdate = true
   }
 
   dispose() {

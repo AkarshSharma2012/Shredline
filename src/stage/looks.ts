@@ -4,13 +4,18 @@ export interface Finish {
   id: string
   name: string
   color: string // swatch and base colour
-  texture: 'solid' | 'burst' | 'tiger'
+  texture: 'solid' | 'burst' | 'tiger' | 'acrylic'
   metal: number // 0 lacquer .. 1 metallic flake
   rough: number
   headstock: 'match' | 'black'
+  /** Acrylic only: how far light travels before taking on the tint (cm). */
+  depth?: number
 }
 
 export const FINISHES: Finish[] = [
+  { id: 'clear', name: 'Clear acrylic', color: '#f2f5f7', texture: 'acrylic', metal: 0, rough: 0.04, headstock: 'black', depth: 60 },
+  { id: 'smoke', name: 'Smoke acrylic', color: '#3b3d42', texture: 'acrylic', metal: 0, rough: 0.05, headstock: 'black', depth: 5 },
+  { id: 'ember-acrylic', name: 'Ember acrylic', color: '#ff5a26', texture: 'acrylic', metal: 0, rough: 0.05, headstock: 'black', depth: 7 },
   { id: 'midnight', name: 'Midnight', color: '#0d0d10', texture: 'solid', metal: 0, rough: 0.28, headstock: 'match' },
   { id: 'burst', name: 'Cherry burst', color: '#8a2414', texture: 'burst', metal: 0, rough: 0.3, headstock: 'black' },
   { id: 'arctic', name: 'Aged white', color: '#e7e1d3', texture: 'solid', metal: 0, rough: 0.32, headstock: 'match' },
@@ -63,7 +68,7 @@ export interface Look {
 }
 
 export const DEFAULT_LOOK: Look = {
-  finish: 'burst',
+  finish: 'clear',
   customColor: null,
   fretboard: 'rosewood',
   hardware: 'chrome',

@@ -100,6 +100,7 @@ export interface StoredSong {
   artist: string
   kind: 'gp' | 'midi' | 'text'
   data: Uint8Array | string // file bytes, or alphaTex for text and MIDI imports
+  source?: string // where it came from, e.g. gprotab:/en/tabs/artist/song
   addedAt: number
 }
 

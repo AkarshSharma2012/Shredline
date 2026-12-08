@@ -15,7 +15,7 @@ function isMidi(b: Uint8Array) {
 }
 
 /** A Guitar Pro / MusicXML / MIDI file. Validates by parsing before saving. */
-export async function importBytes(bytes: Uint8Array, fileName: string): Promise<StoredSong> {
+export async function importBytes(bytes: Uint8Array, fileName: string, meta: { title?: string; artist?: string; source?: string } = {}): Promise<StoredSong> {
   if (!bytes.length) throw new ImportError('That file is empty.')
   if (bytes.length > 20 * 1024 * 1024) throw new ImportError('That file is over 20 MB, which is too big for a tab.')
   let song: StoredSong
@@ -37,10 +37,11 @@ export async function importBytes(bytes: Uint8Array, fileName: string): Promise<
       const score = Engine.parse({ bytes })
       song = {
         id: id(),
-        title: score.title || stripExt(fileName) || 'Untitled tab',
-        artist: score.artist || '',
+        title: meta.title || score.title || stripExt(fileName) || 'Untitled tab',
+        artist: meta.artist || score.artist || '',
         kind: 'gp',
         data: bytes,
+        source: meta.source,
         addedAt: Date.now(),
       }
     } catch {
